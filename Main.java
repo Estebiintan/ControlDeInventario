@@ -42,6 +42,41 @@ public class Main {
         // Comprobamos que la modificación de nuevoProducto
         // también afectó al objeto teclado porque comparten la misma referencia
         System.out.println("Cantidad de teclados: " + teclado.cantidad); // 50
+
+        //Declaramos el nombre del producto que queremos buscar
+        String nombreProducto = "Mouse";
+
+        // Creamos la referencia inicialmente nula
+        Producto productoEncontrado = null;
+
+        // Recorremos el inventario para buscar el producto por nombre
+        for(Producto producto : inventario) {
+
+            // Comparamos los nombre ignorando mayúsculas y minúsculas
+            if(producto.nombre.equalsIgnoreCase(nombreProducto)) {
+
+                // Guardamos la referencia del producto encontrado
+                productoEncontrado = producto;
+
+                // Detenemos la búsqueda
+                break;
+            }
+        }
+
+    if (productoEncontrado != null) {
+
+
+        System.out.println("Producto encontrado: " + productoEncontrado.nombre + ", Precio: " + productoEncontrado.precio + ", Cantidad: " + productoEncontrado.cantidad);
+            
+            productoEncontrado.cantidad += 10; // Aumentamos la cantidad del producto encontrado
+
+        // Mostramos la nueva cantidad del producto encontrado
+        System.out.println("Nueva cantidad: " + productoEncontrado.cantidad); // Mostramos la nueva cantidad del producto encontrado
+
+    } else {
+        System.out.println("Producto no encontrado");
+        }
+         
     }
 
 }
