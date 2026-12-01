@@ -62,18 +62,30 @@ public class Main {
                 break;
             }
         }
-
+        // Podemos usar el productoEncontrado para eliminarlo del inventario si se encuentra
     if (productoEncontrado != null) {
 
-
+        // Mostramos la información del producto encontrado
         System.out.println("Producto encontrado: " + productoEncontrado.nombre + ", Precio: " + productoEncontrado.precio + ", Cantidad: " + productoEncontrado.cantidad);
             
-            productoEncontrado.cantidad += 10; // Aumentamos la cantidad del producto encontrado
+            inventario.remove(productoEncontrado); // Eliminamos el producto encontrado del inventario
 
-        // Mostramos la nueva cantidad del producto encontrado
-        System.out.println("Nueva cantidad: " + productoEncontrado.cantidad); // Mostramos la nueva cantidad del producto encontrado
+            //imprimimos un mensaje indicando que el producto ha sido eliminado
+            System.out.println("Producto eliminado del inventario: " + productoEncontrado.nombre);
+
+            // Mostramos la cantidad de productos en el inventario después de eliminar el producto
+            System.out.println("Total de productos: " + inventario.size());
+
+            // Mostramos los productos restantes en el inventario
+            System.out.println("\nProductos restantes en el inventario:");
+            
+            // Recorremos el inventario y mostramos los nombres de los productos restantes
+            for (Producto producto : inventario) {
+                System.out.println("Nombre: " + producto.nombre);
+            }
 
     } else {
+        // Si no se encuentra el producto, mostramos un mensaje indicando que no se encontró
         System.out.println("Producto no encontrado");
         }
          
