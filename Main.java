@@ -1,4 +1,5 @@
 import java.util.ArrayList;
+import java.util.Iterator;
 
 public class Main {
     public static void main(String[] args) {
@@ -14,6 +15,8 @@ public class Main {
         inventario.add(teclado);
         inventario.add(mouse);
         inventario.add(new Producto("Monitor", 200.0, 15));
+        inventario.add(new Producto("MoUse", 60.0, 10));
+        inventario.add(new Producto("MousE", 70.0, 5));
 
         // Comprobamos si el mouse existe en el inventario usando el método contains() que utiliza equals() para la comparación
         System.out.println(inventario.contains(mouse)); // true
@@ -43,52 +46,37 @@ public class Main {
         // también afectó al objeto teclado porque comparten la misma referencia
         System.out.println("Cantidad de teclados: " + teclado.cantidad); // 50
 
-        //Declaramos el nombre del producto que queremos buscar
-        String nombreProducto = "Mouse";
+        
+        // Aquí implementaremos la eliminación con Iterator
+        Iterator<Producto> iterator = inventario.iterator();
+        
+        // Recorremos el inventario y eliminamos el producto "Mouse" si existe
+        while (iterator.hasNext()) {
 
-        // Creamos la referencia inicialmente nula
-        Producto productoEncontrado = null;
+            // Obtenemos el siguiente producto en el inventario
+            Producto producto = iterator.next();
 
-        // Recorremos el inventario para buscar el producto por nombre
-        for(Producto producto : inventario) {
+            // Comprobamos si el nombre del producto es "Mouse" (ignorando mayúsculas y minúsculas)
+            if (producto.nombre.equalsIgnoreCase("Mouse")) {
 
-            // Comparamos los nombre ignorando mayúsculas y minúsculas
-            if(producto.nombre.equalsIgnoreCase(nombreProducto)) {
+                // Eliminamos el producto "Mouse" del inventario
+                iterator.remove(); 
 
-                // Guardamos la referencia del producto encontrado
-                productoEncontrado = producto;
-
-                // Detenemos la búsqueda
-                break;
+                // Imprimimos un mensaje indicando que el producto ha sido eliminado
+                System.out.println("Producto eliminado:" + producto.nombre);
             }
         }
-        // Podemos usar el productoEncontrado para eliminarlo del inventario si se encuentra
-    if (productoEncontrado != null) {
 
-        // Mostramos la información del producto encontrado
-        System.out.println("Producto encontrado: " + productoEncontrado.nombre + ", Precio: " + productoEncontrado.precio + ", Cantidad: " + productoEncontrado.cantidad);
-            
-            inventario.remove(productoEncontrado); // Eliminamos el producto encontrado del inventario
+        // Mostramos la cantidad de productos 
+            System.out.println("\nProductos restantes:");
 
-            //imprimimos un mensaje indicando que el producto ha sido eliminado
-            System.out.println("Producto eliminado del inventario: " + productoEncontrado.nombre);
+        // Recorremos el inventario y mostramos los productos restantes
+        for (Producto producto : inventario) {
+            System.out.println(producto.nombre);
 
-            // Mostramos la cantidad de productos en el inventario después de eliminar el producto
-            System.out.println("Total de productos: " + inventario.size());
-
-            // Mostramos los productos restantes en el inventario
-            System.out.println("\nProductos restantes en el inventario:");
-            
-            // Recorremos el inventario y mostramos los nombres de los productos restantes
-            for (Producto producto : inventario) {
-                System.out.println("Nombre: " + producto.nombre);
-            }
-
-    } else {
-        // Si no se encuentra el producto, mostramos un mensaje indicando que no se encontró
-        System.out.println("Producto no encontrado");
         }
-         
+    
+        System.out.println("Total de productos: " + inventario.size());
     }
 
 }
