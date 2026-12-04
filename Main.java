@@ -1,5 +1,7 @@
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.Iterator;
+import java.util.Map;
 
 public class Main {
     public static void main(String[] args) {
@@ -7,6 +9,64 @@ public class Main {
         // Creamos dos productos
         Producto teclado = new Producto("Teclado", 100.0, 20);
         Producto mouse = new Producto("Mouse", 50.0, 30);
+
+        // Creamos un HashMap para almacenar los productos con su nombre como clave
+        HashMap<String, Producto> inventarioMap = new HashMap<>();
+
+        // inventarioMap.put(teclado.nombre, teclado);
+        inventarioMap.put("Teclado", teclado);
+        inventarioMap.put("Mouse", mouse);
+
+        // imprimimos el inventario inicial
+        System.out.println("Inventario inicial:");
+        // Recorremos el HashMap y mostramos los productos almacenados
+        for (String key : inventarioMap.keySet()) {
+            // Obtenemos el producto correspondiente a la clave actual
+            Producto producto = inventarioMap.get(key);
+            // imprimimos los detalles del producto
+            System.out.println("Nombre: " + producto.nombre + ", Precio: " + producto.precio + ", Cantidad: " + producto.cantidad);
+        }
+
+        // Buscamos un producto en el inventario usando su nombre como clave
+        Producto productoBuscado = inventarioMap.get("Mouse");
+        // Comprobamos si el producto buscado existe en el inventario
+        if (productoBuscado != null) {
+            System.out.println("\nProducto buscado:");
+            System.out.println("Nombre: " + productoBuscado.nombre + ", Precio: " + productoBuscado.precio + ", Cantidad: " + productoBuscado.cantidad);
+            
+            productoBuscado.cantidad += 10; // Incrementamos la cantidad del producto buscado
+            System.out.println("Cantidad actualizada del producto 'Mouse': " + productoBuscado.cantidad);
+
+
+
+        } else {
+            System.out.println("\nProducto no encontrado.");
+
+        }
+
+        Producto productoTeclado = inventarioMap.get("Teclado");
+
+        if (inventarioMap.containsKey("Teclado")) {
+            System.out.println("\nProducto buscado:");
+            System.out.println("Producto eliminado: " + productoTeclado.nombre + ", Precio: " + productoTeclado.precio + ", Cantidad: " + productoTeclado.cantidad);
+            inventarioMap.remove("Teclado");
+            System.out.println(inventarioMap.size());
+        } else {
+            System.out.println("\nProducto no encontrado.");
+        }
+
+        if (inventarioMap.containsKey("Mouse")) {
+            System.out.println("\nEl producto 'Mouse' existe en el inventario.");
+        } else {
+            System.out.println("\nEl producto 'Mouse' no existe en el inventario.");
+            inventarioMap.put("Mouse", new Producto("Mouse", 50.0, 30));
+        }
+
+        for (Map.Entry<String, Producto> entry : inventarioMap.entrySet()) {
+            String key = entry.getKey();
+            Producto producto = entry.getValue();
+            System.out.println("Clave: " + key + ", Nombre: " + producto.nombre + ", Precio: " + producto.precio + ", Cantidad: " + producto.cantidad);
+        }
 
         // Creamos el ArrayList para almacenar los productos
         ArrayList<Producto> inventario = new ArrayList<>();
