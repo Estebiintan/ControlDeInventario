@@ -7,6 +7,8 @@ public class Main {
         // Creamos dos productos
         Producto teclado = new Producto("Teclado", 100.0, 20);
         Producto mouse = new Producto("Mouse", 50.0, 30);
+        // Creamos un nuevo producto con el mismo nombre que el mouse pero con diferente precio y cantidad
+        Producto nuevoMouse = new Producto("Mouse", 60.0, 50);
 
         // Creamos un HashMap para almacenar los productos con su nombre como clave
         HashMap<String, Producto> inventarioMap = new HashMap<>();
@@ -15,10 +17,18 @@ public class Main {
         inventarioMap.put("Teclado", teclado);
         inventarioMap.put("Mouse", mouse);
 
+        // Intentamos agregar el nuevoMouse al inventario, pero solo si no existe un producto con el mismo nombre
+        inventarioMap.putIfAbsent("Mouse", nuevoMouse);
+
         Producto monitor = new Producto("Monitor", 200.0, 15);
 
         Producto productoEncontrado = inventarioMap.get("Mouse");
         
+        // Reemplazamos el producto "Mouse" con el nuevoMouse
+        inventarioMap.replace("Mouse", nuevoMouse);
+
+        
+
         if (productoEncontrado != null) {
 
         productoEncontrado.cantidad += 5;
@@ -33,7 +43,8 @@ public class Main {
 
             inventarioMap.put(monitor.nombre, monitor);
             System.out.println("Producto registrado correctamente");
-        
+            // Eliminamos el producto "Monitor" del inventario
+            inventarioMap.remove("Monitor", monitor);
         } else {
             System.out.println("El producto ya existe");
 
