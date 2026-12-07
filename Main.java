@@ -24,10 +24,6 @@ public class Main {
 
         Producto productoEncontrado = inventarioMap.get("Mouse");
         
-        // Reemplazamos el producto "Mouse" con el nuevoMouse
-        inventarioMap.replace("Mouse", nuevoMouse);
-
-        
 
         if (productoEncontrado != null) {
 
@@ -43,8 +39,6 @@ public class Main {
 
             inventarioMap.put(monitor.nombre, monitor);
             System.out.println("Producto registrado correctamente");
-            // Eliminamos el producto "Monitor" del inventario
-            inventarioMap.remove("Monitor", monitor);
         } else {
             System.out.println("El producto ya existe");
 
@@ -52,12 +46,17 @@ public class Main {
 
         System.out.println("---- INVENTARIO ENTRYSET ----");
         for (Map.Entry<String, Producto> entrada : inventarioMap.entrySet()) {
-            String nombreProducto = entrada.getKey();
-            double precioProducto = entrada.getValue().precio;
-            int cantidadProducto = entrada.getValue().cantidad;
-            System.out.println("Producto: " + nombreProducto);
-            System.out.println("Precio: " + precioProducto);
-            System.out.println("Cantidad: " + cantidadProducto);
+            if (entrada.getValue().cantidad <= 25) {
+                String nombreProducto = entrada.getKey();
+                double precioProducto = entrada.getValue().precio;
+                int cantidadProducto = entrada.getValue().cantidad;
+                System.out.println("Producto: " + nombreProducto);
+                System.out.println("Precio: " + precioProducto);
+                System.out.println("Cantidad: " + cantidadProducto);
+            } else{
+                    System.out.println("El producto " + entrada.getKey() + " tiene suficiente stock.");
+                }
+            
         }
 
 
