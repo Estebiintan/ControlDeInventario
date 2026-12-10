@@ -37,4 +37,10 @@ public class Producto {
         // Compara Los nombres ignorando mayúsculas y minúsculas
         return nombre.equalsIgnoreCase(otroProducto.nombre);
     }
+
+    @Override
+    public int hashCode() {
+        // Genera un hash code basado en el nombre del producto, ignorando mayúsculas y minúsculas
+        return nombre.toLowerCase().hashCode();
+    }
 }

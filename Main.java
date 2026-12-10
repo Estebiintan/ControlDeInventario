@@ -1,4 +1,5 @@
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.Map;
 
 public class Main {
@@ -13,9 +14,27 @@ public class Main {
         // Creamos un HashMap para almacenar los productos con su nombre como clave
         HashMap<String, Producto> inventarioMap = new HashMap<>();
 
+        HashSet<Producto> inventarioSet = new HashSet<>();
     
+        inventarioSet.add(teclado);
+        inventarioSet.add(mouse);
+        inventarioSet.add(teclado);
+
+        inventarioSet.add(nuevoMouse);
+
         inventarioMap.put("Teclado", teclado);
         inventarioMap.put("Mouse", mouse);
+
+        inventarioSet.remove(new Producto("TECLADO", 500, 10));
+        System.out.println("Cantidad de productos: " + inventarioSet.size());
+        
+
+        System.out.println("---- INVENTARIO HASHSET ----");
+        for (Producto producto : inventarioSet) {
+            System.out.println("Producto: " + producto.nombre);
+            System.out.println("Precio: " + producto.precio);
+            System.out.println("Cantidad " + producto.cantidad);
+        }
 
         // Intentamos agregar el nuevoMouse al inventario, pero solo si no existe un producto con el mismo nombre
         inventarioMap.putIfAbsent("Mouse", nuevoMouse);
