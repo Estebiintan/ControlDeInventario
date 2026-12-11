@@ -54,14 +54,19 @@ public class Main {
         System.out.println("El producto no existe");
 
     }
-        if (!inventarioMap.containsKey(monitor.nombre)) {
+        if (inventarioSet.add(monitor)) {
 
-            inventarioMap.put(monitor.nombre, monitor);
+            inventarioMap.put("Monitor", monitor);
+
             System.out.println("Producto registrado correctamente");
+        
         } else {
             System.out.println("El producto ya existe");
 
         }
+
+        inventarioSet.add(monitor);
+        System.out.println(inventarioSet.add(monitor));
 
         System.out.println("---- INVENTARIO ENTRYSET ----");
         for (Map.Entry<String, Producto> entrada : inventarioMap.entrySet()) {
