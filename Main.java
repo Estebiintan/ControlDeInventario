@@ -25,9 +25,10 @@ public class Main {
         inventarioMap.put("Teclado", teclado);
         inventarioMap.put("Mouse", mouse);
 
-        inventarioSet.remove(new Producto("TECLADO", 500, 10));
-        System.out.println("Cantidad de productos: " + inventarioSet.size());
-        
+        System.out.println("Productos en HashSet: " + inventarioSet.size());
+        System.out.println("Productos en HashMap: " + inventarioMap.size());
+
+
 
         System.out.println("---- INVENTARIO HASHSET ----");
         for (Producto producto : inventarioSet) {
@@ -38,6 +39,7 @@ public class Main {
 
         // Intentamos agregar el nuevoMouse al inventario, pero solo si no existe un producto con el mismo nombre
         inventarioMap.putIfAbsent("Mouse", nuevoMouse);
+        inventarioSet.add(nuevoMouse);
 
         Producto monitor = new Producto("Monitor", 200.0, 15);
 
@@ -65,8 +67,6 @@ public class Main {
 
         }
 
-        inventarioSet.add(monitor);
-        System.out.println(inventarioSet.add(monitor));
 
         System.out.println("---- INVENTARIO ENTRYSET ----");
         for (Map.Entry<String, Producto> entrada : inventarioMap.entrySet()) {
@@ -96,8 +96,28 @@ public class Main {
             System.out.println("Producto: " + nombreProducto);
             System.out.println("Precio: " + producto.precio);
             System.out.println("Cantidad: " + producto.cantidad);
-        });
+            
+            });
+
+     eliminarProducto(inventarioMap, inventarioSet, "Mouse");
+        System.out.println("HashMap final: " + inventarioMap.size());
+        System.out.println("HashSet final: " + inventarioSet.size());
+       
     }
+      public static void eliminarProducto(HashMap<String, Producto> inventarioMap, HashSet<Producto> inventarioSet, String nombreProducto) {
+            
+        Producto productoEncontrado = inventarioMap.get(nombreProducto);
+
+            if (productoEncontrado != null) {
+
+                inventarioMap.remove(nombreProducto);
+                inventarioSet.remove(productoEncontrado);
+
+                System.out.println("Producto eliminado: " + nombreProducto);
+            } else {
+                System.out.println("El producto " + nombreProducto + " no existe en el inventario.");
+            }
+        }
 
 }
 
