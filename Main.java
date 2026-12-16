@@ -41,6 +41,8 @@ public class Main {
         inventarioMap.putIfAbsent("Mouse", nuevoMouse);
         inventarioSet.add(nuevoMouse);
 
+        Producto celular = new Producto("Celular", 300.0, 10);
+        registrarProducto(inventarioMap, inventarioSet, celular);
         Producto monitor = new Producto("Monitor", 200.0, 15);
 
         Producto productoEncontrado = inventarioMap.get("Mouse");
@@ -118,6 +120,34 @@ public class Main {
                 System.out.println("El producto " + nombreProducto + " no existe en el inventario.");
             }
         }
+        
+        public static boolean registrarProducto(HashMap<String, Producto> inventarioMap, HashSet<Producto> inventarioSet, Producto producto) {
+    
+            
+            if (inventarioSet == null || inventarioMap == null) {
+                System.out.println("El inventario no está inicializado.");
+                return false;
+            }
 
+            if (producto == null) {
+                System.out.println("No se puede registrar un producto null.");
+                return false;
+            }   
+
+            if (inventarioMap.containsKey(producto.nombre)) {
+                System.out.println("El producto " + producto.nombre + " ya existe en el inventario.");
+                return false;
+            }
+
+            if (inventarioSet.add(producto)) {
+
+                inventarioMap.put(producto.nombre, producto);
+                System.out.println("Producto registrado correctamente: " + producto.nombre);
+                return true;
+            } else {
+                System.out.println("El producto " + producto.nombre + " ya existe en el inventario.");
+                return false;
+            }
+     }
 }
 
