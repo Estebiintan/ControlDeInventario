@@ -45,13 +45,26 @@ public class Main {
         registrarProducto(inventarioMap, inventarioSet, celular);
         Producto monitor = new Producto("Monitor", 200.0, 15);
 
-        Producto productoEncontrado = inventarioMap.get("Mouse");
-        
+        Producto productoEncontrado = buscarProducto(inventarioMap, "Mouse");
+        Producto productoTablet = buscarProducto(inventarioMap, "Tablet");
+
+        if (productoTablet != null) {
+            System.out.println("Producto encontrado: " + productoTablet.nombre);
+            System.out.println("Precio: " + productoTablet.precio);
+            System.out.println("Cantidad: " + productoTablet.cantidad);
+        } else {
+            System.out.println("El producto Tablet no existe");
+        }
 
         if (productoEncontrado != null) {
 
-        productoEncontrado.cantidad += 5;
-        System.out.println("Nueva Cantidad: " + productoEncontrado.cantidad);
+        int cantidadProducto = productoEncontrado.cantidad;
+        String nombreProducto = productoEncontrado.nombre;
+        double precioProducto = productoEncontrado.precio;
+
+        System.out.println("Producto encontrado: " + nombreProducto);
+        System.out.println("Precio: " + precioProducto);
+        System.out.println("Cantidad: " + cantidadProducto);
 
         } else {
 
@@ -148,6 +161,19 @@ public class Main {
                 System.out.println("El producto " + producto.nombre + " ya existe en el inventario.");
                 return false;
             }
+     }
+
+     public static Producto buscarProducto(HashMap<String, Producto> inventarioMap, String nombreProducto) {
+        if (inventarioMap == null) {
+            return null;
+        }
+
+        if (nombreProducto == null || nombreProducto.isEmpty()) {
+            return null;
+        }
+
+        Producto productoEncontrado = inventarioMap.get(nombreProducto);
+        return productoEncontrado;
      }
 }
 
