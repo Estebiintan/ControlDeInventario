@@ -44,7 +44,18 @@ public class Main {
         Producto celular = new Producto("Celular", 300.0, 10);
         registrarProducto(inventarioMap, inventarioSet, celular);
         Producto monitor = new Producto("Monitor", 200.0, 15);
+        actualizarProducto(inventarioMap, inventarioSet, "Teclado", 120.0, 35);
+        Producto productoActualizado = buscarProducto(inventarioMap, "Teclado");
+        
 
+        
+        if (productoActualizado != null) {
+            System.out.println("Producto encontrado: " + productoActualizado.nombre);
+            System.out.println("Precio: " + productoActualizado.precio);
+            System.out.println("Cantidad: " + productoActualizado.cantidad);
+        } else {
+            System.out.println("El producto Teclado no existe en el inventario.");
+        }
         Producto productoEncontrado = buscarProducto(inventarioMap, "Mouse");
         Producto productoTablet = buscarProducto(inventarioMap, "Tablet");
 
@@ -164,6 +175,7 @@ public class Main {
      }
 
      public static Producto buscarProducto(HashMap<String, Producto> inventarioMap, String nombreProducto) {
+
         if (inventarioMap == null) {
             return null;
         }
@@ -173,7 +185,44 @@ public class Main {
         }
 
         Producto productoEncontrado = inventarioMap.get(nombreProducto);
+        
         return productoEncontrado;
+        
+}
+
+     public static boolean actualizarProducto(HashMap<String, Producto> inventarioMap, HashSet<Producto> inventarioSet, String nombreProducto, double nuevoPrecio, int nuevaCantidad) { 
+        
+        if (inventarioMap == null || inventarioSet == null) {
+            System.out.println("El inventario no está inicializado.");
+            return false;
+        }
+
+        if (nombreProducto == null || nombreProducto.isEmpty()) {
+            System.out.println("El nombre del producto no puede ser nulo o vacío.");
+            return false;
+        }
+
+        if (!inventarioMap.containsKey(nombreProducto)) {
+            System.out.println("El producto " + nombreProducto + " no existe en el inventario.");
+            return false;
+        }
+
+        Producto productoExistente = inventarioMap.get(nombreProducto);
+
+
+        if (nuevoPrecio >= 0 && nuevaCantidad >= 0) {
+            productoExistente.precio = nuevoPrecio;
+            productoExistente.cantidad = nuevaCantidad;
+            System.out.println("Producto actualizado correctamente: " + nombreProducto);
+            return true;
+        } else {
+            System.out.println("El precio y la cantidad deben ser mayores o iguales a cero.");
+            return false;
+        }
+        
+        
+        
      }
+     
 }
 
