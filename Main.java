@@ -45,6 +45,9 @@ public class Main {
         registrarProducto(inventarioMap, inventarioSet, celular);
         Producto monitor = new Producto("Monitor", 200.0, 15);
         actualizarProducto(inventarioMap, inventarioSet, "Teclado", 120.0, 35);
+        actualizarStock(inventarioMap, "Mouse", 45);
+        actualizarStock(inventarioMap, "Tablet", 20);
+        actualizarStock(inventarioMap, "Mouse", -5);
         Producto productoActualizado = buscarProducto(inventarioMap, "Teclado");
         
 
@@ -222,6 +225,35 @@ public class Main {
         
         
         
+     }
+
+     public static void actualizarStock(HashMap<String, Producto> inventarioMap, String nombreProducto, int nuevaCantidad) {
+
+        if (inventarioMap == null) {
+            System.out.println("El inventario no está inicializado.");
+            return;
+        }
+        if (nombreProducto == null || nombreProducto.isEmpty()) {
+            System.out.println("El nombre del producto no puede ser nulo o vacío.");
+            return;
+        }
+
+        if (!inventarioMap.containsKey(nombreProducto)) {
+            System.out.println("El producto " + nombreProducto + " no existe en el inventario.");
+            return;
+        }
+
+        Producto productoExistente = inventarioMap.get(nombreProducto);
+
+        if (nuevaCantidad >= 0) {
+            productoExistente.cantidad = nuevaCantidad;
+            System.out.println("Stock actualizado correctamente para el producto: " + nombreProducto);
+        } else {
+            System.out.println("La cantidad debe ser mayor o igual a cero.");
+        }
+
+        
+
      }
      
 }
