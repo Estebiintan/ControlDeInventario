@@ -49,9 +49,14 @@ public class Main {
         actualizarStock(inventarioMap, "Tablet", 20);
         actualizarStock(inventarioMap, "Mouse", -5);
         Producto productoActualizado = buscarProducto(inventarioMap, "Teclado");
-        
+        registrarEntrada(inventarioMap, "Mouse", 15);
+        registrarSalida(inventarioMap, "Mouse", 70);
 
-        
+        Producto mouseActualizado = buscarProducto(inventarioMap, "Mouse");
+
+        System.out.println("Stock actual de Mouse: " + mouseActualizado.cantidad);
+
+
         if (productoActualizado != null) {
             System.out.println("Producto encontrado: " + productoActualizado.nombre);
             System.out.println("Precio: " + productoActualizado.precio);
@@ -255,6 +260,67 @@ public class Main {
         
 
      }
+
+     public static void registrarEntrada(HashMap<String, Producto> inventarioMap, String nombreProducto, int cantidadEntrada) {
+        if (inventarioMap == null) {
+            System.out.println("El inventario no está inicializado.");
+            return;
+        }
+            
+        if (nombreProducto == null || nombreProducto.isEmpty()) {
+            System.out.println("El nombre del producto no puede ser nulo o vacio. ");
+            return;
+        }
+        if  (!inventarioMap.containsKey(nombreProducto)) {
+            System.out.println("El producto " + nombreProducto + " no existe en el inventario. ");
+            return;
+        }
+       
+        Producto productoExistente = inventarioMap.get(nombreProducto);
+
+         if (cantidadEntrada > 0) {
+            productoExistente.cantidad += cantidadEntrada;
+            System.out.println("Entrada registrada correctamente para " + nombreProducto + " . Unidades ingresadas: " + cantidadEntrada);
+        } else {
+            System.out.println("La cantidad debe ser mayor a Cero");
+        }
+        
+
+        }
+
+        public static void registrarSalida(HashMap<String, Producto> inventarioMap, String nombreProducto, int cantidadSalida) {
+          
+            if (inventarioMap == null) {
+                System.out.println("El inventario no está inicializado.");
+                return;
+            }
+
+            if (nombreProducto == null || nombreProducto.isEmpty()) {
+                System.out.println("El nombre del producto no puede ser nulo o vacio. ");
+                return;
+            }
+          
+            if (!inventarioMap.containsKey(nombreProducto)) {
+                System.out.println("El producto " + nombreProducto + " no existe en el inventario.");
+                return;
+            }
+
+            
+        Producto productoExistente = inventarioMap.get(nombreProducto);
+
+
+        if (cantidadSalida <= 0) {
+                System.out.println("La cantidad de salida debe ser mayor a cero.");
+                return;
+        }
+
+         if (productoExistente. cantidad >= cantidadSalida) {
+                productoExistente.cantidad -= cantidadSalida;
+                System.out.println("Salida registrada correctamente para " + nombreProducto);
+            } else {
+                System.out.println("No hay suficiente stock disponible ");
+            }
+        }
      
 }
 
