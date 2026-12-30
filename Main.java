@@ -50,7 +50,8 @@ public class Main {
         actualizarStock(inventarioMap, "Mouse", -5);
         Producto productoActualizado = buscarProducto(inventarioMap, "Teclado");
         registrarEntrada(inventarioMap, "Mouse", 15);
-        registrarSalida(inventarioMap, "Mouse", 70);
+        registrarSalida(inventarioMap, "Mouse", -1);
+        
 
         Producto mouseActualizado = buscarProducto(inventarioMap, "Mouse");
 
@@ -101,6 +102,7 @@ public class Main {
 
         }
 
+        mostrarProductosBajoStock(inventarioMap, 25);
 
         System.out.println("---- INVENTARIO ENTRYSET ----");
         for (Map.Entry<String, Producto> entrada : inventarioMap.entrySet()) {
@@ -321,6 +323,40 @@ public class Main {
                 System.out.println("No hay suficiente stock disponible ");
             }
         }
+
+        public static void mostrarProductosBajoStock(HashMap<String, Producto> inventarioMap, int limiteStock) {
+            if (inventarioMap == null) {
+                    System.out.println("El inventario no está inicializado. ");
+                    return;
+            }
+
+        if (limiteStock < 0) {
+                 System.out.println("El límite de stock no puede ser negativo.");
+                 return;
+            }
+
+        if (inventarioMap.isEmpty()) {
+            System.out.println("No hay productos registrados en el inventario.");
+            return;
+            }
+
+            boolean encontrado = false;
+
+        for (Map.Entry<String, Producto> entrada : inventarioMap.entrySet()) {
+            String nombreProducto = entrada.getKey();
+            int cantidadProducto = entrada.getValue().cantidad;
+
+            if (cantidadProducto <= limiteStock) {
+                encontrado = true;
+                System.out.println("Producto: " + nombreProducto);
+                System.out.println("Cantidad disponible: " + cantidadProducto);
+            }  
+        }
+
+         if (!encontrado) {
+            System.out.println("No hay productos con stock bajo.");
+        }
+        
+    }
      
 }
-
