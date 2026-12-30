@@ -103,6 +103,7 @@ public class Main {
         }
 
         mostrarProductosBajoStock(inventarioMap, 25);
+        System.out.println("Valor total del inventario: " + calcularValorInventario(inventarioMap));
 
         System.out.println("---- INVENTARIO ENTRYSET ----");
         for (Map.Entry<String, Producto> entrada : inventarioMap.entrySet()) {
@@ -358,5 +359,21 @@ public class Main {
         }
         
     }
-     
+
+    public static double calcularValorInventario(HashMap<String, Producto> inventarioMap) {
+
+        if (inventarioMap == null) {
+            System.out.println("El inventario no esta inicializado");
+            return 0.0; 
+        }
+
+        double valorTotal = 0.0;
+
+        for (Producto producto : inventarioMap.values()) {
+            valorTotal += producto.precio * producto.cantidad;
+            
+        }
+
+        return valorTotal;
+    }
 }
